@@ -1,0 +1,211 @@
+{% extends "base.html" %}
+
+{% block title %}Similar Movies | Movie Vibes{% endblock %}
+
+{% block content %}
+
+<section class="similar-container">
+
+    <div class="similar-hero">
+
+        <span class="section-tag">🤖 INTELLIGENT MOVIE DISCOVERY</span>
+
+        <h1>
+            Find Movies <span>Similar</span> to Your Favourite
+        </h1>
+
+        <p>
+            Loved a movie? Discover more movies with similar stories,
+            genres and themes using our recommendation system.
+        </p>
+
+    </div>
+
+
+    <div class="similar-search-card">
+
+        <div class="similar-search-icon">🎬</div>
+
+        <h2>Which Movie Do You Love?</h2>
+
+        <p>
+            Enter a movie title and discover similar movies.
+        </p>
+
+
+        <form action="{{ url_for('similar_movies') }}" method="GET"
+              class="similar-search-form">
+
+            <input
+                type="text"
+                name="movie"
+                placeholder="Example: Toy Story, Avatar..."
+                value="{{ request.args.get('movie', '') }}"
+                required
+            >
+
+            <button type="submit">
+                Find Similar Movies →
+            </button>
+
+        </form>
+
+    </div>
+
+
+    {% if recommendations %}
+
+        <div class="similar-results">
+
+            <div class="section-heading">
+
+                <span>YOUR RECOMMENDATIONS</span>
+
+                <h2>Movies You May Also Like</h2>
+
+            </div>
+
+
+            <div class="movie-grid">
+
+                {% for movie in recommendations %}
+
+                    <div class="movie-card">
+
+                        {% if movie.poster %}
+
+                            <img
+                                src="{{ movie.poster }}"
+                                alt="{{ movie.title }}"
+                                class="movie-poster-image"
+                            >
+
+                        {% else %}
+
+                            <div class="movie-placeholder">
+                                🎥
+                            </div>
+
+                        {% endif %}
+
+
+                        <div class="movie-card-content">
+
+                            <h3>{{ movie.title }}</h3>
+
+                            {% if movie.rating %}
+                                <p>⭐ {{ movie.rating }}</p>
+                            {% endif %}
+
+                            {% if movie.year %}
+                                <span>{{ movie.year }}</span>
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+    {% elif request.args.get('movie') %}
+
+        <div class="empty-movies">
+
+            <div>🔍</div>
+
+            <h3>No Recommendations Found</h3>
+
+            <p>
+                We couldn't find recommendations for this movie.
+                Try another movie title.
+            </p>
+
+        </div>
+
+    {% else %}
+
+        <div class="similar-features">
+
+            <div class="section-heading">
+
+                <span>HOW IT WORKS</span>
+
+                <h2>Discover Similar Movies in 3 Steps</h2>
+
+            </div>
+
+
+            <div class="steps-grid">
+
+                <div class="step-card">
+
+                    <span>01</span>
+
+                    <div>🔎</div>
+
+                    <h3>Search a Movie</h3>
+
+                    <p>
+                        Enter the name of your favourite movie.
+                    </p>
+
+                </div>
+
+
+                <div class="step-card">
+
+                    <span>02</span>
+
+                    <div>🤖</div>
+
+                    <h3>AI Recommendation</h3>
+
+                    <p>
+                        Our recommendation model analyses movie similarities.
+                    </p>
+
+                </div>
+
+
+                <div class="step-card">
+
+                    <span>03</span>
+
+                    <div>🍿</div>
+
+                    <h3>Discover Movies</h3>
+
+                    <p>
+                        Explore movies similar to your selection.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    {% endif %}
+
+
+    <div class="similar-bottom">
+
+        <h2>Want Recommendations Made for You?</h2>
+
+        <p>
+            Explore personalized movie suggestions based on your preferences.
+        </p>
+
+        <a href="{{ url_for('user_recommendation') }}" class="primary-btn">
+            Personalized Recommendations →
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}

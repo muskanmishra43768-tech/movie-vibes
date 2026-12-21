@@ -1,0 +1,162 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard | Movie Vibes{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-container">
+
+    <div class="dashboard-welcome">
+
+        <div>
+            <p class="welcome-label">YOUR PERSONAL MOVIE SPACE</p>
+
+            <h1>
+                Welcome back,
+                {{ current_user.full_name }}! 👋
+            </h1>
+
+            <p>
+                Ready to discover something amazing today?
+            </p>
+        </div>
+
+        <div class="welcome-icon">
+            🎬
+        </div>
+
+    </div>
+
+
+    <div class="dashboard-heading">
+
+        <h2>Your Movie Universe</h2>
+
+        <p>
+            Everything you need to explore your next favourite movie.
+        </p>
+
+    </div>
+
+
+    <div class="dashboard-grid">
+
+        <a href="{{ url_for('explore') }}" class="dashboard-card">
+
+            <div class="card-icon">🔍</div>
+
+            <h3>Explore Movies</h3>
+
+            <p>
+                Search and discover movies from different genres.
+            </p>
+
+            <span class="card-link">Explore Now →</span>
+
+        </a>
+
+
+        <a href="{{ url_for('top_movies') }}" class="dashboard-card">
+
+            <div class="card-icon">🏆</div>
+
+            <h3>Top Movies</h3>
+
+            <p>
+                Discover popular and highly rated movies.
+            </p>
+
+            <span class="card-link">View Top Movies →</span>
+
+        </a>
+
+
+        <a href="{{ url_for('similar_movies') }}" class="dashboard-card">
+
+            <div class="card-icon">✨</div>
+
+            <h3>Similar Movies</h3>
+
+            <p>
+                Find movies similar to your favourite films.
+            </p>
+
+            <span class="card-link">Find Similar →</span>
+
+        </a>
+
+
+        <a href="{{ url_for('user_recommendation') }}" class="dashboard-card">
+
+            <div class="card-icon">💜</div>
+
+            <h3>For You</h3>
+
+            <p>
+                Get personalized movie recommendations.
+            </p>
+
+            <span class="card-link">Discover For You →</span>
+
+        </a>
+
+
+        <a href="{{ url_for('evaluation') }}" class="dashboard-card">
+
+            <div class="card-icon">📊</div>
+
+            <h3>Model Evaluation</h3>
+
+            <p>
+                Explore recommendation model performance.
+            </p>
+
+            <span class="card-link">View Evaluation →</span>
+
+        </a>
+
+
+        <a href="{{ url_for('profile') }}" class="dashboard-card">
+
+            <div class="card-icon">👤</div>
+
+            <h3>My Profile</h3>
+
+            <p>
+                View your account information and profile.
+            </p>
+
+            <span class="card-link">View Profile →</span>
+
+        </a>
+
+    </div>
+
+
+    <div class="dashboard-bottom">
+
+        <div class="bottom-content">
+
+            <span>🍿 YOUR NEXT FAVOURITE MOVIE IS WAITING</span>
+
+            <h2>Discover. Explore. Enjoy.</h2>
+
+            <p>
+                Let Movie Vibes help you find your next great movie experience.
+            </p>
+
+            <a href="{{ url_for('explore') }}" class="dashboard-button">
+                Start Exploring →
+            </a>
+
+        </div>
+
+        <div class="bottom-decoration">
+            🎥
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

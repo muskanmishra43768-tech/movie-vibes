@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+
+{% block title %}Top Movies | Movie Vibes{% endblock %}
+
+{% block content %}
+
+<section class="top-movies-container">
+
+    <div class="top-movies-hero">
+
+        <span class="section-tag">⭐ MOVIE VIBES COLLECTION</span>
+
+        <h1>
+            Top Rated <span>Movies</span>
+        </h1>
+
+        <p>
+            Explore popular movies loved by audiences.
+            Find your next favourite movie from our top collection.
+        </p>
+
+    </div>
+
+
+    <div class="top-movies-stats">
+
+        <div class="movie-stat-card">
+            <span>🏆</span>
+            <h3>Top Rated</h3>
+            <p>Highly rated movies</p>
+        </div>
+
+        <div class="movie-stat-card">
+            <span>🔥</span>
+            <h3>Popular Picks</h3>
+            <p>Movies worth discovering</p>
+        </div>
+
+        <div class="movie-stat-card">
+            <span>🎬</span>
+            <h3>Movie Collection</h3>
+            <p>Explore amazing stories</p>
+        </div>
+
+    </div>
+
+
+    <div class="top-collection-section">
+
+        <div class="section-heading">
+
+            <span>THE BEST OF CINEMA</span>
+
+            <h2>Movies You Shouldn't Miss</h2>
+
+            <p>
+                Discover great entertainment from our movie collection.
+            </p>
+
+        </div>
+
+
+        {% if movies %}
+
+            <div class="movie-grid">
+
+                {% for movie in movies %}
+
+                    <div class="movie-card">
+
+                        {% if movie.poster %}
+                            <img
+                                src="{{ movie.poster }}"
+                                alt="{{ movie.title }}"
+                                class="movie-poster-image"
+                            >
+                        {% else %}
+                            <div class="movie-placeholder">
+                                🎬
+                            </div>
+                        {% endif %}
+
+                        <div class="movie-card-content">
+
+                            <h3>{{ movie.title }}</h3>
+
+                            <p>
+                                ⭐ {{ movie.rating if movie.rating else 'Not Rated' }}
+                            </p>
+
+                            {% if movie.year %}
+                                <span>{{ movie.year }}</span>
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <div class="empty-movies">
+
+                <div>🍿</div>
+
+                <h3>Movies Coming Soon!</h3>
+
+                <p>
+                    Our movie collection will appear here
+                    once the recommendation system is connected.
+                </p>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+
+    <div class="top-movies-cta">
+
+        <h2>Looking for Something Different?</h2>
+
+        <p>
+            Discover movies similar to your favourite films.
+        </p>
+
+        <a href="{{ url_for('similar_movies') }}" class="primary-btn">
+            Find Similar Movies →
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}

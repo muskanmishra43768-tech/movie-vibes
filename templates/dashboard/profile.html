@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+
+{% block title %}My Profile | Movie Vibes{% endblock %}
+
+{% block content %}
+
+<section class="profile-container">
+
+    <div class="profile-header">
+
+        <div class="profile-avatar">
+            👤
+        </div>
+
+        <h1>My Profile</h1>
+
+        <p>Manage and view your Movie Vibes account details.</p>
+
+    </div>
+
+
+    <div class="profile-card">
+
+        <div class="profile-card-heading">
+
+            <div>
+                <span class="profile-small-title">ACCOUNT INFORMATION</span>
+                <h2>Personal Details</h2>
+            </div>
+
+            <span class="profile-badge">✓ Active Member</span>
+
+        </div>
+
+
+        <div class="profile-details">
+
+            <div class="profile-detail-item">
+
+                <span class="detail-icon">👤</span>
+
+                <div>
+                    <label>Full Name</label>
+                    <h3>{{ user.full_name }}</h3>
+                </div>
+
+            </div>
+
+
+            <div class="profile-detail-item">
+
+                <span class="detail-icon">🆔</span>
+
+                <div>
+                    <label>Username</label>
+                    <h3>{{ user.username }}</h3>
+                </div>
+
+            </div>
+
+
+            <div class="profile-detail-item">
+
+                <span class="detail-icon">📧</span>
+
+                <div>
+                    <label>Email Address</label>
+                    <h3>{{ user.email }}</h3>
+                </div>
+
+            </div>
+
+
+            <div class="profile-detail-item">
+
+                <span class="detail-icon">📅</span>
+
+                <div>
+                    <label>Member Since</label>
+                    <h3>{{ user.created_at.strftime('%d %B %Y') }}</h3>
+                </div>
+
+            </div>
+
+
+            <div class="profile-detail-item">
+
+                <span class="detail-icon">⭐</span>
+
+                <div>
+                    <label>Account Type</label>
+                    <h3>
+                        {% if user.is_admin %}
+                            Administrator
+                        {% else %}
+                            Movie Lover
+                        {% endif %}
+                    </h3>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="profile-actions">
+
+            <a href="{{ url_for('dashboard') }}" class="profile-back-btn">
+                ← Back to Dashboard
+            </a>
+
+            <a href="{{ url_for('logout') }}" class="profile-logout-btn">
+                Logout
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <div class="profile-footer">
+
+        <h3>🎬 Movie Vibes</h3>
+
+        <p>
+            Your personal destination for discovering amazing movies.
+        </p>
+
+        <span>Discover. Explore. Enjoy.</span>
+
+    </div>
+
+</section>
+
+{% endblock %}

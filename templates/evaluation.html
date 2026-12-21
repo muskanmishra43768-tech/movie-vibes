@@ -1,0 +1,277 @@
+{% extends "base.html" %}
+
+{% block title %}Model Evaluation | Movie Vibes{% endblock %}
+
+{% block content %}
+
+<section class="evaluation-container">
+
+    <!-- Hero Section -->
+    <div class="evaluation-hero">
+
+        <span class="section-tag">📊 MACHINE LEARNING PERFORMANCE</span>
+
+        <h1>
+            Model <span>Evaluation</span>
+        </h1>
+
+        <p>
+            Analyze the performance of our movie recommendation system
+            using different evaluation metrics and machine learning techniques.
+        </p>
+
+    </div>
+
+
+    <!-- Introduction -->
+    <div class="evaluation-intro">
+
+        <div class="evaluation-intro-icon">
+            🤖
+        </div>
+
+        <div>
+            <h2>Understanding Recommendation Performance</h2>
+
+            <p>
+                Model evaluation helps us understand how accurately
+                our recommendation system predicts user preferences
+                and suggests relevant movies.
+            </p>
+        </div>
+
+    </div>
+
+
+    <!-- Evaluation Metrics -->
+    <div class="section-heading">
+
+        <span>PERFORMANCE MEASUREMENT</span>
+
+        <h2>Evaluation Metrics</h2>
+
+        <p>
+            Important metrics used to measure recommendation quality.
+        </p>
+
+    </div>
+
+
+    <div class="metrics-grid">
+
+        <div class="metric-card">
+
+            <div class="metric-icon">🎯</div>
+
+            <h3>Precision</h3>
+
+            <p>
+                Measures how many recommended movies are relevant
+                to the user.
+            </p>
+
+            <span class="metric-label">Recommendation Relevance</span>
+
+        </div>
+
+
+        <div class="metric-card">
+
+            <div class="metric-icon">📌</div>
+
+            <h3>Recall</h3>
+
+            <p>
+                Measures how many relevant movies are successfully
+                recommended by the system.
+            </p>
+
+            <span class="metric-label">Relevant Movie Coverage</span>
+
+        </div>
+
+
+        <div class="metric-card">
+
+            <div class="metric-icon">📉</div>
+
+            <h3>RMSE</h3>
+
+            <p>
+                Root Mean Square Error measures the difference
+                between predicted and actual ratings.
+            </p>
+
+            <span class="metric-label">Prediction Error</span>
+
+        </div>
+
+
+        <div class="metric-card">
+
+            <div class="metric-icon">📊</div>
+
+            <h3>MAE</h3>
+
+            <p>
+                Mean Absolute Error calculates the average
+                absolute difference between predicted and actual ratings.
+            </p>
+
+            <span class="metric-label">Average Prediction Error</span>
+
+        </div>
+
+    </div>
+
+
+    <!-- Algorithms -->
+    <div class="algorithm-section">
+
+        <div class="section-heading">
+
+            <span>RECOMMENDATION TECHNIQUES</span>
+
+            <h2>Algorithms Used</h2>
+
+            <p>
+                Different approaches can be used to generate movie recommendations.
+            </p>
+
+        </div>
+
+
+        <div class="algorithm-grid">
+
+            <div class="algorithm-card">
+
+                <span>01</span>
+
+                <div class="algorithm-icon">🎬</div>
+
+                <h3>Content-Based Filtering</h3>
+
+                <p>
+                    Recommends movies based on their genres,
+                    descriptions and other movie features.
+                </p>
+
+            </div>
+
+
+            <div class="algorithm-card">
+
+                <span>02</span>
+
+                <div class="algorithm-icon">👥</div>
+
+                <h3>Collaborative Filtering</h3>
+
+                <p>
+                    Recommends movies using user ratings
+                    and similarities between user preferences.
+                </p>
+
+            </div>
+
+
+            <div class="algorithm-card">
+
+                <span>03</span>
+
+                <div class="algorithm-icon">🧠</div>
+
+                <h3>Hybrid Recommendation</h3>
+
+                <p>
+                    Combines content-based and collaborative
+                    approaches to generate recommendations.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Model Results -->
+    <div class="evaluation-results">
+
+        <div class="section-heading">
+
+            <span>MODEL PERFORMANCE</span>
+
+            <h2>Evaluation Results</h2>
+
+            <p>
+                Actual performance results will be displayed here
+                after running the evaluation process.
+            </p>
+
+        </div>
+
+
+        {% if evaluation_results %}
+
+            <div class="results-table-wrapper">
+
+                <table class="results-table">
+
+                    <thead>
+
+                        <tr>
+                            <th>Metric</th>
+                            <th>Value</th>
+                            <th>Description</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for metric, value in evaluation_results.items() %}
+
+                            <tr>
+                                <td>{{ metric }}</td>
+                                <td>{{ value }}</td>
+                                <td>Model evaluation result</td>
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        {% else %}
+
+            <div class="evaluation-empty">
+
+                <div>📈</div>
+
+                <h3>Evaluation Results Coming Soon</h3>
+
+                <p>
+                    Model performance metrics will appear here
+                    after connecting and executing the evaluation module.
+                </p>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- Conclusion -->
+    <div class="evaluation-conclusion">
+
+        <span>✨ PROJECT INSIGHT</span>
+
+        <h2>Why Model Evaluation Matters?</h2>
+
+        <p>
+            Evaluation

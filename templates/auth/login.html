@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block title %}Login | Movie Vibes{% endblock %}
+
+{% block content %}
+
+<section class="auth-section">
+
+    <div class="auth-card">
+
+        <div class="auth-icon">🎬</div>
+
+        <h1>Welcome Back!</h1>
+
+        <p class="auth-subtitle">
+            Login to discover your next favourite movie.
+        </p>
+
+        <form method="POST" action="{{ url_for('login') }}">
+
+            <div class="form-group">
+                <label for="username">Username</label>
+
+                <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    placeholder="Enter your username"
+                    required
+                    autocomplete="username"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Enter your password"
+                    required
+                    autocomplete="current-password"
+                >
+            </div>
+
+            <button type="submit" class="auth-submit">
+                Login to Movie Vibes →
+            </button>
+
+        </form>
+
+        <div class="auth-divider">
+            <span>NEW TO MOVIE VIBES?</span>
+        </div>
+
+        <p class="auth-switch">
+            Don't have an account?
+            <a href="{{ url_for('register') }}">Create Account</a>
+        </p>
+
+    </div>
+
+</section>
+
+{% endblock %}

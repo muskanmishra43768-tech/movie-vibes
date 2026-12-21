@@ -1,0 +1,207 @@
+{% extends "base.html" %}
+
+{% block title %}Home | Movie Vibes{% endblock %}
+
+{% block content %}
+
+<section class="hero-section">
+
+    <div class="hero-content">
+
+        <span class="hero-badge">
+            ✨ YOUR PERSONAL MOVIE DISCOVERY PLATFORM
+        </span>
+
+        <h1>
+            Discover Movies.<br>
+            <span>Experience Stories.</span>
+        </h1>
+
+        <p>
+            Find your next favourite movie with intelligent recommendations.
+            Explore trending films, discover hidden gems and enjoy a
+            personalized movie experience.
+        </p>
+
+        <div class="hero-buttons">
+
+            {% if current_user.is_authenticated %}
+
+                <a href="{{ url_for('explore') }}" class="primary-btn">
+                    Explore Movies →
+                </a>
+
+                <a href="{{ url_for('dashboard') }}" class="secondary-btn">
+                    My Dashboard
+                </a>
+
+            {% else %}
+
+                <a href="{{ url_for('register') }}" class="primary-btn">
+                    Get Started →
+                </a>
+
+                <a href="{{ url_for('login') }}" class="secondary-btn">
+                    Login
+                </a>
+
+            {% endif %}
+
+        </div>
+
+        <div class="hero-stats">
+
+            <div>
+                <h3>🎬</h3>
+                <span>Explore Movies</span>
+            </div>
+
+            <div>
+                <h3>🤖</h3>
+                <span>Smart Recommendations</span>
+            </div>
+
+            <div>
+                <h3>💜</h3>
+                <span>Personalized Experience</span>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="hero-visual">
+
+        <div class="movie-poster poster-one">
+            <span>🎥</span>
+            <p>DISCOVER</p>
+        </div>
+
+        <div class="movie-poster poster-two">
+            <span>🍿</span>
+            <p>EXPLORE</p>
+        </div>
+
+        <div class="movie-poster poster-three">
+            <span>⭐</span>
+            <p>ENJOY</p>
+        </div>
+
+        <div class="floating-icon icon-one">✨</div>
+        <div class="floating-icon icon-two">🎬</div>
+        <div class="floating-icon icon-three">💜</div>
+
+    </div>
+
+</section>
+
+
+<section class="features-section">
+
+    <div class="section-heading">
+
+        <span>WHAT MAKES US SPECIAL</span>
+
+        <h2>Your Movie Journey Starts Here</h2>
+
+        <p>
+            Everything you need to discover movies you'll love.
+        </p>
+
+    </div>
+
+
+    <div class="features-grid">
+
+        <div class="feature-card">
+
+            <div class="feature-icon">🔍</div>
+
+            <h3>Explore Movies</h3>
+
+            <p>
+                Search movies and explore different genres
+                to find something interesting.
+            </p>
+
+        </div>
+
+
+        <div class="feature-card">
+
+            <div class="feature-icon">🤖</div>
+
+            <h3>Smart Recommendations</h3>
+
+            <p>
+                Discover movies through an intelligent
+                recommendation system.
+            </p>
+
+        </div>
+
+
+        <div class="feature-card">
+
+            <div class="feature-icon">⭐</div>
+
+            <h3>Top Rated Movies</h3>
+
+            <p>
+                Find popular and highly rated movies
+                worth watching.
+            </p>
+
+        </div>
+
+
+        <div class="feature-card">
+
+            <div class="feature-icon">💜</div>
+
+            <h3>Personalized Experience</h3>
+
+            <p>
+                Get movie suggestions based on
+                your preferences.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="home-cta">
+
+    <div>
+
+        <span>READY FOR YOUR NEXT MOVIE?</span>
+
+        <h2>Let the Movie Magic Begin! 🍿</h2>
+
+        <p>
+            Your next favourite story is just one discovery away.
+        </p>
+
+        {% if current_user.is_authenticated %}
+
+            <a href="{{ url_for('explore') }}" class="primary-btn">
+                Discover Movies →
+            </a>
+
+        {% else %}
+
+            <a href="{{ url_for('register') }}" class="primary-btn">
+                Join Movie Vibes →
+            </a>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+{% endblock %}

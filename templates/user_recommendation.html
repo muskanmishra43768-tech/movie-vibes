@@ -1,0 +1,112 @@
+
+{% extends "base.html" %}
+
+{% block title %}Personalized Recommendations | Movie Vibes{% endblock %}
+
+{% block content %}
+
+<section class="page-header">
+    <h1>Movies Just for You 🍿</h1>
+    <p>Discover movies that match your interests and favourite genres.</p>
+</section>
+
+<section class="recommendation-section">
+
+    <div class="content-card">
+        <h2>✨ Find Your Perfect Movie</h2>
+
+        <p class="auth-subtitle">
+            Select your favourite genre to explore movies.
+        </p>
+
+        <form method="GET" action="{{ url_for('user_recommendation') }}">
+
+            <div class="form-group">
+                <label for="genre">Choose Your Favourite Genre</label>
+
+                <select name="genre" id="genre">
+                    <option value="">All Genres</option>
+                    <option value="Action">Action</option>
+                    <option value="Adventure">Adventure</option>
+                    <option value="Animation">Animation</option>
+                    <option value="Comedy">Comedy</option>
+                    <option value="Crime">Crime</option>
+                    <option value="Drama">Drama</option>
+                    <option value="Fantasy">Fantasy</option>
+                    <option value="Horror">Horror</option>
+                    <option value="Mystery">Mystery</option>
+                    <option value="Romance">Romance</option>
+                    <option value="Science Fiction">Science Fiction</option>
+                    <option value="Thriller">Thriller</option>
+                </select>
+            </div>
+
+            <button type="submit" class="auth-submit">
+                Get My Recommendations →
+            </button>
+
+        </form>
+    </div>
+
+    <div class="section-heading">
+        <h2>🎬 Recommended Movies For You</h2>
+        <p>Movies selected according to your preferences.</p>
+    </div>
+
+    <div class="movie-grid">
+
+        {% for movie in recommendations|default([]) %}
+
+        <div class="movie-card">
+
+            <div class="movie-card-content">
+
+                <h3>
+                    {{ movie.get('title', 'Unknown Movie') }}
+                </h3>
+
+                <p>
+                    <strong>Genre:</strong>
+                    {{ movie.get('genres', 'Not Available') }}
+                </p>
+
+                <p>
+                    <strong>Rating:</strong>
+                    ⭐ {{ movie.get('average_rating', 'Not Available') }}
+                </p>
+
+            </div>
+
+        </div>
+
+        {% else %}
+
+        <div class="content-card empty-state">
+            <h2>🍿 Your Movie Journey Starts Here!</h2>
+
+            <p>
+                No recommendations are available yet.
+                Select your favourite genre and discover movies.
+            </p>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+<section class="cta-section">
+    <h2>Ready for Your Next Movie Night?</h2>
+
+    <p>
+        Explore more movies and discover your next favourite film.
+    </p>
+
+    <a href="{{ url_for('explore') }}" class="auth-submit">
+        Explore Movies →
+    </a>
+</section>
+
+{% endblock %}
+:::

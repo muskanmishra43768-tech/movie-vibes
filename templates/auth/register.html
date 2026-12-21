@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+
+{% block title %}Create Account | Movie Vibes{% endblock %}
+
+{% block content %}
+
+<section class="auth-section">
+
+    <div class="auth-card register-card">
+
+        <div class="auth-icon">🍿</div>
+
+        <h1>Join Movie Vibes</h1>
+
+        <p class="auth-subtitle">
+            Create your account and discover movies you'll love.
+        </p>
+
+
+        <form method="POST" action="{{ url_for('register') }}">
+
+            <div class="form-group">
+
+                <label for="full_name">Full Name</label>
+
+                <input
+                    type="text"
+                    id="full_name"
+                    name="full_name"
+                    placeholder="Enter your full name"
+                    required
+                    autocomplete="name"
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="username">Username</label>
+
+                <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    placeholder="Choose a username"
+                    required
+                    autocomplete="username"
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="email">Email Address</label>
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter your email"
+                    required
+                    autocomplete="email"
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="password">Password</label>
+
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Minimum 8 characters"
+                    minlength="8"
+                    required
+                    autocomplete="new-password"
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="confirm_password">Confirm Password</label>
+
+                <input
+                    type="password"
+                    id="confirm_password"
+                    name="confirm_password"
+                    placeholder="Re-enter your password"
+                    minlength="8"
+                    required
+                    autocomplete="new-password"
+                >
+
+            </div>
+
+
+            <button type="submit" class="auth-submit">
+                Create My Account →
+            </button>
+
+        </form>
+
+
+        <div class="auth-divider">
+            <span>ALREADY A MEMBER?</span>
+        </div>
+
+
+        <p class="auth-switch">
+
+            Already have an account?
+
+            <a href="{{ url_for('login') }}">
+                Login Here
+            </a>
+
+        </p>
+
+    </div>
+
+</section>
+
+{% endblock %}
